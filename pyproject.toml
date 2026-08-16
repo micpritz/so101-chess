@@ -1,0 +1,22 @@
+[project]
+name = "so101-vla"
+version = "0.1.0"
+description = "Template for SO-101 + VLA pipelines: record demos, push to HF Hub, train remotely, run inference locally"
+requires-python = ">=3.12"
+dependencies = [
+    # Policy deps needed on BOTH machines: local inference (Mac) and remote training (CUDA box).
+    "lerobot[smolvla]",
+]
+
+[dependency-groups]
+# Mac only: recording/replay/calibration CLIs + SO-101 (Feetech) motor SDK.
+robot = ["lerobot[core_scripts,feetech]"]
+# CUDA box only: lerobot-train + accelerate + wandb.
+# Install there with: uv sync --frozen --no-default-groups --group train
+train = ["lerobot[training]"]
+
+[tool.uv]
+# No first-party package — this pyproject is a dependency manifest only.
+package = false
+# Plain `uv sync` on the Mac gets the full local stack.
+default-groups = ["robot"]
