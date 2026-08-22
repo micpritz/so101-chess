@@ -11,6 +11,9 @@ exec uv run lerobot-rollout \
   --robot.id="$ROBOT_ID" \
   --robot.cameras="$CAMERAS" \
   --task="$TASK" \
-  --policy.path="$POLICY_REPO" \
+  --policy.path="$POLICY_PATH" \
   --policy.device=mps \
+  --rename_map="$RENAME_MAP" \
+  --fps="$INFER_FPS" \
+  --robot.max_relative_target="$MAX_RELATIVE_TARGET" \
   "$@"

@@ -39,11 +39,19 @@ uv run lerobot-calibrate --teleop.type=so101_leader --teleop.port=$TELEOP_PORT -
 
 Calibration is stored per `--*.id`, so this is one-time unless you reassemble or rename an arm.
 
+Then pull the joints off their hard stops — calibration leaves the servo position limits sitting exactly on them, and stalling into a stop is what kills the elbow motor:
+
+```bash
+./scripts/limit_joints.sh
+```
+
+Re-run that after any recalibration. See [docs/joint-limits.md](docs/joint-limits.md).
+
 ## Layout
 
 - `config.env` — every per-fork setting (ports, cameras, task, Hub repos, train knobs). No secrets — auth via `hf auth login` / `wandb login`.
 - `scripts/` — thin, logic-free wrappers over LeRobot CLIs, plus the dataset post-processing script. Extra CLI flags pass through (e.g. `./scripts/record.sh --resume=true`).
-- `docs/` — one runbook per pipeline phase.
+- `docs/` — one runbook per pipeline phase, plus [joint-limits.md](docs/joint-limits.md) for the hardware safety margin.
 
 ## Using another VLA
 
