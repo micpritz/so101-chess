@@ -60,14 +60,6 @@ uv run lerobot-calibrate --teleop.type=so101_leader --teleop.port=$TELEOP_PORT -
 
 Calibration is stored per `--*.id`, so this is one-time unless you reassemble or rename an arm.
 
-Then pull the joints off their hard stops — calibration leaves the servo position limits sitting exactly on them, and stalling into a stop is what kills the elbow motor:
-
-```bash
-./scripts/limit_joints.sh
-```
-
-Re-run that after any recalibration. See [docs/joint-limits.md](docs/joint-limits.md).
-
 ## Camera rig (once, then a check per session)
 
 A fixed camera that drifts between sessions poisons the dataset — the policy learns pixel positions, so a bumped tripod makes day three disagree with day one about where the board is. Print four ArUco tags, stick them on the work surface, and pin the pose:
@@ -84,7 +76,7 @@ Then verify before each session — it exits non-zero when the camera has moved,
 
 - `config.env` — every per-fork setting (ports, cameras, task, Hub repos, train knobs). No secrets — auth via `hf auth login` / `wandb login`.
 - `scripts/` — thin, logic-free wrappers over LeRobot CLIs, plus the dataset post-processing and camera-pose scripts. Extra CLI flags pass through (e.g. `./scripts/record.sh --resume=true`).
-- `docs/` — one runbook per pipeline phase, plus [joint-limits.md](docs/joint-limits.md) for the hardware safety margin and [camera-pose.md](docs/camera-pose.md) for camera repeatability.
+- `docs/` — one runbook per pipeline phase, plus [camera-pose.md](docs/camera-pose.md) for camera repeatability.
 
 ## Using another VLA
 

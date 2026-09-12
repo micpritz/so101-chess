@@ -7,8 +7,7 @@ Template repo for SO-101 + VLA pipelines (record → HF Hub → train on vast.ai
 - Prefer documented LeRobot CLI invocations over new code.
 - `scripts/*.sh` must stay logic-free passthroughs: `source config.env` + one `exec uv run lerobot-*` + `"$@"`.
 - No abstraction layers until a second concrete consumer exists. Policies are already abstracted by `--policy.path`; "support another VLA" means changing `POLICY` in `config.env`, not adding code.
-- First-party Python is limited to what LeRobot has no CLI for: `scripts/process_dataset.py` (post-processing logic goes in its `transform()`/`transform_features()`, nothing else), `scripts/limit_joints.py` (writes joint safety margins into the servo EEPROM), and `scripts/check_camera.py` (measures camera-pose drift against printed ArUco tags). Do not add a fourth without the same justification.
-- Joint safety limits live in the servos, not in code: `scripts/limit_joints.sh` shaves `JOINT_MARGINS_DEG` off both ends of a calibrated range. Margins must stay symmetric — LeRobot's zero is `(range_min + range_max) / 2`, so an asymmetric margin silently shifts every recorded degree. See `docs/joint-limits.md`.
+- First-party Python is limited to what LeRobot has no CLI for: `scripts/process_dataset.py` (post-processing logic goes in its `transform()`/`transform_features()`, nothing else) and `scripts/check_camera.py` (measures camera-pose drift against printed ArUco tags). Do not add a third without the same justification.
 - Camera pose is verified against the scene, not assumed: `scripts/check_camera.sh` measures drift from a saved reference in board-plane mm/degrees. Task-agnostic — the tags define the frame, so nothing about it knows what is being manipulated. See `docs/camera-pose.md`.
 
 ## Commands
