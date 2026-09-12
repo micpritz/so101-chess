@@ -2,7 +2,15 @@
 
 Prerequisites: arms calibrated (see README), `config.env` filled in, `uv run hf auth login` done.
 
-## 1. Teleop sanity check
+## 1. Camera pose check
+
+```bash
+./scripts/check_camera.sh
+```
+
+Confirms the camera is where it was for the previous sessions, so episodes recorded weeks apart agree about where the board is. Exits non-zero if it has drifted — re-aim it before recording rather than after. First time through, set the reference instead: see [docs/camera-pose.md](camera-pose.md).
+
+## 2. Teleop sanity check
 
 ```bash
 ./scripts/teleop.sh
@@ -10,7 +18,7 @@ Prerequisites: arms calibrated (see README), `config.env` filled in, `uv run hf 
 
 The leader arm drives the follower and the camera streams are displayed. Check the framing — board and pieces fully visible, nothing blocking the wrist camera — and that motion tracks smoothly. `Ctrl-C` to stop.
 
-## 2. Record
+## 3. Record
 
 ```bash
 ./scripts/record.sh
@@ -34,7 +42,7 @@ Session interrupted or want more episodes later:
 ./scripts/record.sh --resume=true
 ```
 
-## 3. Verify on the Hub
+## 4. Verify on the Hub
 
 The dataset appears at `https://huggingface.co/datasets/<DATASET_REPO_RAW>`. Spot-check episodes in the [dataset visualizer](https://huggingface.co/spaces/lerobot/visualize_dataset), or replay one on the arm:
 
@@ -42,7 +50,7 @@ The dataset appears at `https://huggingface.co/datasets/<DATASET_REPO_RAW>`. Spo
 uv run lerobot-replay --robot.type=so101_follower --robot.port=$ROBOT_PORT --robot.id=$ROBOT_ID --dataset.repo_id=$DATASET_REPO_RAW --dataset.episode=0
 ```
 
-## 4. Post-process
+## 5. Post-process
 
 Training consumes a processed copy (`DATASET_REPO`); the raw dataset is never modified, so processing stays re-runnable as its code evolves.
 
